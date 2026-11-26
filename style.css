@@ -412,7 +412,7 @@ html[data-theme="light"] .glass-float::before {
   contain-intrinsic-size: auto var(--cis, 52rem);
 }
 #about { --cis: 1500px; } #skills { --cis: 900px; } #projects { --cis: 3600px; } #services { --cis: 1700px; }
-#experience { --cis: 1900px; } #education { --cis: 900px; } #certificates { --cis: 5550px; } #contact { --cis: 1230px; }
+#experience { --cis: 1900px; } #education { --cis: 900px; } #certificates { --cis: 6370px; } #contact { --cis: 1230px; }
 @media (min-width: 64rem) {
   #about { --cis: 900px; } #skills { --cis: 560px; } #projects { --cis: 1900px; } #services { --cis: 1100px; }
   #experience { --cis: 1000px; } #education { --cis: 600px; } #certificates { --cis: 3300px; } #contact { --cis: 720px; }
