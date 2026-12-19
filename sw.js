@@ -1,4 +1,4 @@
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CORE = `core-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const PRECACHE = [
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !isFont) return;
 
-  const isCode = req.mode === 'navigate' || /\.(?:html|css|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+  const isCode = req.mode === 'navigate' || /\.(?:html|css|js|webmanifest|pdf)$/.test(url.pathname) || url.pathname.endsWith('/');
   if (isCode) {
     e.respondWith(
       fetch(req)
