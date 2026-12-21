@@ -1187,7 +1187,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 }
 .ledger-row {
   display: grid;
-  gap: 0.6rem 2.5rem;
+  gap: 0.6rem 2rem;
   padding: 1.6rem 0;
   border-bottom: 1px solid var(--line);
 }
@@ -1686,7 +1686,7 @@ html[data-tier="low"].reveal-on [data-reveal] {
 @media (min-width: 48rem) {
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
   .stack-row { grid-template-columns: 15rem minmax(0, 1fr); }
-  .ledger-row { grid-template-columns: 15.5rem minmax(0, 1fr); }
+  .ledger-row { grid-template-columns: 11.5rem minmax(0, 1fr); }
 }
 
 @media (min-width: 64rem) {
@@ -2373,4 +2373,9 @@ html[data-theme="light"]:not([data-tier="high"]) .about-text {
 .copy-id:hover {
   color: var(--accent-text);
   border-bottom-color: var(--accent);
+}
+
+/* Laptop widths: slightly smaller experience bullets so each stays on one line */
+@media (min-width: 64rem) and (max-width: 75rem) {
+  .exp-bullets { font-size: 0.93rem; }
 }
