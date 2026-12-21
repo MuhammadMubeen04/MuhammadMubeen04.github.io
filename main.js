@@ -773,10 +773,12 @@
 
   // Mark an experience as current when today falls inside its date range
   var now = new Date();
-  $$('.timeline-item[data-start][data-end]').forEach(function (it) {
-    var s = it.getAttribute('data-start').split('-'), e = it.getAttribute('data-end').split('-');
-    var start = new Date(+s[0], +s[1] - 1, 1);
-    var end = new Date(+e[0], +e[1], 0, 23, 59, 59);
+  $$('.timeline-item[data-start]').forEach(function (it) {
+    var s = it.getAttribute('data-start').split('-');
+    var endAttr = it.getAttribute('data-end'), e = endAttr ? endAttr.split('-') : null;   // no data-end = still going ("Present")
+    // "YYYY-MM" means the whole month; "YYYY-MM-DD" means that exact day
+    var start = new Date(+s[0], +s[1] - 1, s[2] ? +s[2] : 1);
+    var end = !e ? new Date(8.64e15) : (e[2] ? new Date(+e[0], +e[1] - 1, +e[2], 23, 59, 59) : new Date(+e[0], +e[1], 0, 23, 59, 59));
     if (now >= start && now <= end) {
       it.classList.add('current');
       var d = $('.exp-date', it);
